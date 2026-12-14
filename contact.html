@@ -3,82 +3,425 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact Us - Notes for Hope</title>
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <title>Contact — Notes for Hope</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
-    body {
-      background: linear-gradient(to bottom right, #ffffff, #f1f5f9);
-      color: #1f2937;
+    :root {
+      --cream: #faf7f2;
+      --warm-white: #fffef9;
+      --parchment: #f2ece0;
+      --blush: #e8d5c4;
+      --terracotta: #c4714a;
+      --terracotta-dark: #a85a37;
+      --sage: #7a8c6e;
+      --ink: #1e1a16;
+      --ink-soft: #3d3530;
+      --muted: #8a7d72;
+      --border: #ddd5c8;
+      --gold: #c9a84c;
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .site-header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+    .site-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .site-logo span { color: var(--terracotta); }
+
+    .site-nav { display: flex; gap: 2rem; }
+    .site-nav a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      text-decoration: none;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .site-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--terracotta);
+      transition: width 0.3s;
+    }
+    .site-nav a:hover { color: var(--terracotta); }
+    .site-nav a:hover::after, .site-nav a.active::after { width: 100%; }
+    .site-nav a.active { color: var(--terracotta); }
+
+    main {
+      max-width: 1100px;
+      margin: 2rem auto 0;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    .contact-left {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      padding: 3.5rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-left::before {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -80px;
+      width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(196,113,74,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .contact-left::after {
+      content: '';
+      position: absolute;
+      top: -60px; left: -60px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(122,140,110,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .page-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      background: rgba(196,113,74,0.08);
+      padding: 0.35rem 0.9rem;
+      border-radius: 99px;
+      border: 1px solid rgba(196,113,74,0.2);
+      margin-bottom: 1.5rem;
+    }
+
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .page-title em { font-style: italic; color: var(--terracotta); }
+
+    .page-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.75;
+      font-weight: 300;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      width: 2.5rem; height: 2.5rem;
+      min-width: 2.5rem;
+      background: rgba(196,113,74,0.1);
+      border-radius: 0.6rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-icon svg { width: 1.1rem; height: 1.1rem; stroke: var(--terracotta); fill: none; stroke-width: 1.75; }
+
+    .contact-item-text strong {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 0.15rem;
+    }
+    .contact-item-text span {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* Form side */
+    .contact-form-wrap {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      padding: 3rem 2.5rem;
+    }
+
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .form-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 0.5rem;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      color: var(--ink);
+      background: var(--cream);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(196,113,74,0.1);
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder { color: var(--blush); }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--terracotta);
+      color: white;
+      border: none;
+      border-radius: 99px;
+      padding: 0.9rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(196,113,74,0.3);
+      margin-top: 0.5rem;
+    }
+    .btn-submit:hover {
+      background: var(--terracotta-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(196,113,74,0.4);
+    }
+
+    #form-status {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      text-align: center;
+      font-weight: 500;
+    }
+    #form-status.success { color: var(--sage); }
+    #form-status.error { color: var(--terracotta-dark); }
+
+    .site-footer {
+      max-width: 1100px;
+      margin: 5rem auto 0;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      position: relative;
+      z-index: 1;
+    }
+    .site-footer::before {
+      content: '♩';
+      display: block;
+      font-size: 1.1rem;
+      color: var(--terracotta);
+      opacity: 0.4;
+      margin-bottom: 0.75rem;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .contact-left { animation: fadeUp 0.5s ease both; }
+    .contact-form-wrap { animation: fadeUp 0.5s 0.15s ease both; }
   </style>
 </head>
-<body class="min-h-screen text-gray-800 p-6">
-  <header class="max-w-6xl mx-auto flex justify-between items-center py-6">
-    <h1 class="text-3xl font-bold tracking-tight">Notes for Hope</h1>
-    <nav class="space-x-4">
-      <a href="index.html#home" class="text-gray-700 hover:text-black">Home</a>
+<body>
 
-      <a href="performers.html" class="text-gray-700 hover:text-black">Performers</a>
-      <a href="past.html" class="text-gray-700">Past Performances</a>
-      <a href="contact.html" class="text-gray-700 hover:text-black">Contact</a>
+  <header class="site-header">
+    <a href="index.html" class="site-logo">Notes <span>for</span> Hope</a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="performers.html">Performers</a>
+      <a href="past.html">Past Performances</a>
+      <a href="contact.html" class="active">Contact</a>
     </nav>
   </header>
 
-  <main id="contact" class="max-w-2xl mx-auto mt-12">
-    <h2 class="text-4xl font-bold mb-6 text-center">Contact Us</h2>
-    <p class="text-center text-gray-600 mb-8">We'd love to hear from you! Whether you want to volunteer, collaborate, or just say hello, feel free to reach out.</p>
+  <main>
+    <div class="contact-left">
+      <div class="page-eyebrow">♪ &nbsp;Reach Out</div>
+      <h1 class="page-title">Let's <em>Connect</em></h1>
+      <p class="page-sub">Whether you want to volunteer, collaborate, schedule a performance, or simply say hello — we'd love to hear from you.</p>
 
-    <form id="contact-form" class="bg-white p-6 rounded-2xl shadow-md">
-      <div class="mb-4">
-        <label for="name" class="block text-sm font-medium mb-1">Name</label>
-        <input type="text" id="name" name="name" class="w-full border border-gray-300 rounded px-3 py-2" required>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-2v13M9 19a2 2 0 11-4 0 2 2 0 014 0zm12 0a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <strong>What We Do</strong>
+            <span>Live performances for retirement home residents across the greater Los Angeles area.</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 010-6.364z"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <strong>Volunteer</strong>
+            <span>Share your musical talent and bring joy to those who need it most.</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <strong>Response Time</strong>
+            <span>We aim to respond within 2–3 business days.</span>
+          </div>
+        </div>
       </div>
+    </div>
 
-      <div class="mb-4">
-        <label for="email" class="block text-sm font-medium mb-1">Email</label>
-        <input type="email" id="email" name="email" class="w-full border border-gray-300 rounded px-3 py-2" required>
-      </div>
+    <div class="contact-form-wrap">
+      <div class="form-title">Send a Message</div>
+      <div class="form-sub">Fill out the form below and we'll get back to you soon.</div>
 
-      <div class="mb-4">
-        <label for="title" class="block text-sm font-medium mb-1">Subject</label>
-        <input type="text" id="title" name="title" class="w-full border border-gray-300 rounded px-3 py-2" required>
-      </div>
-
-      <div class="mb-4">
-        <label for="message" class="block text-sm font-medium mb-1">Message</label>
-        <textarea id="message" name="message" rows="5" class="w-full border border-gray-300 rounded px-3 py-2" required></textarea>
-      </div>
-
-      <input type="submit" value="Send" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded cursor-pointer">
-      <p id="form-status" class="text-sm mt-4 hidden"></p>
-    </form>
+      <form id="contact-form">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="title">Subject</label>
+          <input type="text" id="title" name="title" placeholder="How can we help?" required />
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell us more…" required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message</button>
+        <div id="form-status"></div>
+      </form>
+    </div>
   </main>
 
-  <footer class="mt-20 text-center text-sm text-gray-500">
+  <footer class="site-footer">
     &copy; <span id="year"></span> Notes for Hope. All rights reserved.
   </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    emailjs.init("oBuWXvbJMkmpSM7tR");
+    emailjs.init("Wef96cbjOZkw9VBYJ");
 
     document.getElementById("contact-form").addEventListener("submit", function (e) {
       e.preventDefault();
-
       const statusEl = document.getElementById("form-status");
-      statusEl.classList.remove("hidden", "text-green-600", "text-red-600");
-      statusEl.textContent = "Sending...";
+      statusEl.className = '';
+      statusEl.textContent = "Sending…";
 
-      emailjs.sendForm("service_nc20phg", "template_ldx4pee", this)
+      emailjs.sendForm("service_qs67crb", "template_i0e3shw", this)
         .then(() => {
-          statusEl.textContent = "Message sent successfully!";
-          statusEl.classList.add("text-green-600");
+          statusEl.textContent = "Message sent successfully! We'll be in touch soon.";
+          statusEl.className = 'success';
           this.reset();
         }, () => {
-          statusEl.textContent = "Failed to send message. Please try again.";
-          statusEl.classList.add("text-red-600");
+          statusEl.textContent = "Failed to send. Please try again or reach out directly.";
+          statusEl.className = 'error';
         });
     });
   </script>

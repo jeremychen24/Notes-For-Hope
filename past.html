@@ -3,157 +3,525 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Past Performances - Notes for Hope</title>
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-
+  <title>Past Performances — Notes for Hope</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --chip-bg: #ffffff;
-      --chip-fg: #374151; /* gray-700 */
-      --chip-border: #e5e7eb; /* gray-200 */
-      --chip-hover-border: #d1d5db; /* gray-300 */
-      --chip-active-bg: #111827; /* gray-900 */
-      --chip-active-fg: #ffffff;
-      --ring: rgba(59, 130, 246, 0.18); /* blue-500 @ 18% */
+      --cream: #faf7f2;
+      --warm-white: #fffef9;
+      --parchment: #f2ece0;
+      --blush: #e8d5c4;
+      --terracotta: #c4714a;
+      --terracotta-dark: #a85a37;
+      --sage: #7a8c6e;
+      --ink: #1e1a16;
+      --ink-soft: #3d3530;
+      --muted: #8a7d72;
+      --border: #ddd5c8;
+      --gold: #c9a84c;
+      --chip-active: #1e1a16;
     }
 
-    body { background: linear-gradient(135deg, #ffffff, #f1f5f9); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* --- Polished chips (filter buttons) --- */
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .site-header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+    .site-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .site-logo span { color: var(--terracotta); }
+
+    .site-nav { display: flex; gap: 2rem; }
+    .site-nav a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      text-decoration: none;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .site-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--terracotta);
+      transition: width 0.3s;
+    }
+    .site-nav a:hover { color: var(--terracotta); }
+    .site-nav a:hover::after, .site-nav a.active::after { width: 100%; }
+    .site-nav a.active { color: var(--terracotta); }
+
+    .page-hero {
+      max-width: 1100px;
+      margin: 2rem auto 0;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .page-hero-inner {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      padding: 4rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero-inner::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(196,113,74,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .page-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      background: rgba(196,113,74,0.08);
+      padding: 0.35rem 0.9rem;
+      border-radius: 99px;
+      border: 1px solid rgba(196,113,74,0.2);
+      margin-bottom: 1.25rem;
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .page-title em { font-style: italic; color: var(--terracotta); }
+    .page-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.7;
+      font-weight: 300;
+      position: relative;
+      z-index: 1;
+    }
+
+    .filters-section {
+      max-width: 1100px;
+      margin: 2.5rem auto 0;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .filters-wrap {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 1.5rem 2rem;
+    }
+
+    .filters-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .filters-row + .filters-row { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+
     .chip {
-      display: inline-flex; align-items: center; gap: .5rem;
-      border: 1px solid var(--chip-border); border-radius: 9999px;
-      padding: .5rem 1rem; font-weight: 600; font-size: .875rem;
-      background: var(--chip-bg); color: var(--chip-fg);
-      box-shadow: 0 1px 1.5px rgba(17, 24, 39, 0.06);
-      transition: border-color .2s, box-shadow .2s, transform .06s, background-color .2s, color .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 1rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.2s;
     }
-    .chip:hover { border-color: var(--chip-hover-border); box-shadow: 0 2px 8px rgba(17,24,39,.08); }
-    .chip:active { transform: translateY(1px); }
-    .chip:focus-visible { outline: none; box-shadow: 0 0 0 6px var(--ring); }
-    .chip.active { background: var(--chip-active-bg); color: var(--chip-active-fg); border-color: var(--chip-active-bg); box-shadow: 0 6px 18px rgba(17,24,39,.18); }
+    .chip:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .chip.active { background: var(--ink); color: white; border-color: var(--ink); }
+    .chip svg { width: 0.9rem; height: 0.9rem; fill: currentColor; }
 
-    /* --- Cards --- */
-    .media-card { transition: transform .25s ease, box-shadow .25s ease; background: #fff; }
-    .media-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,.12); }
-    .media-thumb { width: 100%; height: 14rem; object-fit: cover; border-top-left-radius: .75rem; border-top-right-radius: .75rem; }
-
-    /* --- Subtle entrance animation --- */
-    .fade-enter { opacity: 0; transform: translateY(16px); }
-    .fade-enter-active { transition: all .35s ease; opacity: 1; transform: translateY(0); }
-
-    /* --- Backdrop --- */
-    .nh-backdrop { background: rgba(0,0,0,.8); backdrop-filter: blur(2px); }
-
-    /* --- Tag pills --- */
-    .tag-badge {
-      display: inline-flex; align-items: center; gap: .375rem;
-      padding: .25rem .625rem; border-radius: 9999px;
-      font-size: .75rem; font-weight: 600;
-      background: #f9fafb; color: #6b7280; border: 1px solid #e5e7eb;
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+      max-width: 340px;
+      margin-left: auto;
     }
 
-    /* --- Unified button style --- */
-    .btn {
-      display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
-      padding:.75rem 1.25rem; border-radius: 1rem; font-weight:700; letter-spacing:.01em;
-      transition: transform .06s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease;
+    .search-wrap input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 0.5rem 1rem 0.5rem 2.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      color: var(--ink);
+      background: var(--cream);
+      outline: none;
+      transition: border-color 0.2s;
     }
-    .btn:focus-visible { outline: none; box-shadow: 0 0 0 6px var(--ring); }
-    .btn:active { transform: translateY(1px); }
-    .btn-primary { background:#111827; color:#fff; }
-    .btn-primary:hover { background:#0b1220; box-shadow: 0 12px 28px rgba(17,24,39,.25); }
-    .btn-soft { background:#ffffff; color:#111827; border:1px solid #e5e7eb; }
-    .btn-soft:hover { background:#f9fafb; box-shadow: 0 8px 18px rgba(17,24,39,.12); }
+    .search-wrap input:focus { border-color: var(--terracotta); }
+    .search-wrap input::placeholder { color: var(--muted); }
 
-    /* --- Lightbox controls --- */
-    .lb-arrow { position:absolute; top:50%; transform: translateY(-50%); width: 2.75rem; height: 2.75rem; border-radius: 9999px; z-index: 40; }
-    .lb-arrow svg { width: 1.1rem; height: 1.1rem; }
-
-    /* Lightbox layering */
-    #lb-content { position: relative; }
-    #lb-content video, #lb-content img { display:block; width:100%; height:100%; object-fit:contain; z-index:1; }
-
-    /* Close (X): always visible & clickable (text-based) */
-    #lb-close {
-      background: #ffffff; color: #000000; border: 1px solid #e5e7eb;
-      z-index: 1000; font-size: 20px; line-height: 1; font-weight: 800;
+    .search-wrap svg {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0.9rem; height: 0.9rem;
+      stroke: var(--muted);
+      fill: none;
+      stroke-width: 2;
     }
+
+    .grid-section {
+      max-width: 1100px;
+      margin: 2.5rem auto 0;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .perf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .media-card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+    .media-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--terracotta), var(--gold));
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 1;
+    }
+    .media-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(30,26,22,0.12); }
+    .media-card:hover::before { opacity: 1; }
+
+    .media-thumb-wrap { position: relative; }
+    .media-thumb {
+      width: 100%;
+      height: 13rem;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-badge {
+      position: absolute;
+      top: 0.75rem; right: 0.75rem;
+      background: rgba(250,247,242,0.9);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 2.25rem; height: 2.25rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .video-badge svg { width: 1rem; height: 1rem; fill: var(--ink-soft); }
+
+    .view-btn {
+      position: absolute;
+      bottom: 0.75rem; right: 0.75rem;
+      background: rgba(250,247,242,0.9);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 0.4rem 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .view-btn:hover { background: white; color: var(--terracotta); }
+
+    .media-body { padding: 1.25rem 1.5rem 1.5rem; }
+
+    .media-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .media-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+      font-weight: 300;
+    }
+
+    .tag-wrap { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 0.2rem 0.6rem;
+      letter-spacing: 0.03em;
+    }
+
+    .load-more-wrap { text-align: center; margin-top: 2.5rem; }
+    .btn-load {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      padding: 0.75rem 2rem;
+      border-radius: 99px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .btn-load:hover { border-color: var(--terracotta); color: var(--terracotta); transform: translateY(-2px); }
+    .btn-load.hidden { display: none; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(20,16,12,0.85);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 2rem;
+    }
+    .lightbox.open { display: flex; }
+
+    .lb-inner {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      max-width: 900px;
+      width: 100%;
+      padding: 1.25rem;
+      position: relative;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      width: 2.25rem; height: 2.25rem;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+      z-index: 2;
+    }
+    .lb-close:hover { background: var(--parchment); }
+    .lb-close svg { width: 1rem; height: 1rem; stroke: var(--ink); fill: none; stroke-width: 2; }
+
+    .lb-media {
+      aspect-ratio: 16/9;
+      background: var(--parchment);
+      border-radius: 1rem;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lb-media img, .lb-media video { width: 100%; height: 100%; object-fit: contain; }
+
+    .lb-caption {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 300;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+    }
+
+    .lb-arrows {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: calc(100% + 5rem);
+      left: -2.5rem;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .lb-arrow {
+      pointer-events: all;
+      width: 2.75rem; height: 2.75rem;
+      border-radius: 50%;
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      transition: transform 0.15s;
+    }
+    .lb-arrow:hover { transform: scale(1.1); }
+    .lb-arrow svg { width: 1rem; height: 1rem; stroke: var(--ink); fill: none; stroke-width: 2; }
+
+    .site-footer {
+      max-width: 1100px;
+      margin: 5rem auto 0;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      position: relative;
+      z-index: 1;
+    }
+    .site-footer::before {
+      content: '♩';
+      display: block;
+      font-size: 1.1rem;
+      color: var(--terracotta);
+      opacity: 0.4;
+      margin-bottom: 0.75rem;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-eyebrow { animation: fadeUp 0.5s ease both; }
+    .page-title { animation: fadeUp 0.5s 0.1s ease both; }
+    .page-sub { animation: fadeUp 0.5s 0.2s ease both; }
   </style>
 </head>
-<body class="min-h-screen text-gray-800 p-6">
-  <!-- Header -->
-  <header class="max-w-5xl mx-auto flex justify-between items-center py-6 mb-8">
-    <h1 class="text-3xl font-bold tracking-tight text-gray-900">Notes for Hope</h1>
-    <nav class="space-x-4">
-      <a href="index.html#home" class="text-gray-700 hover:text-black">Home</a>
-      <a href="performers.html" class="text-gray-700 hover:text-black">Performers</a>
-      <a href="past.html" class="text-gray-900 font-semibold">Past Performances</a>
-      <a href="contact.html" class="text-gray-700 hover:text-black">Contact</a>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="site-logo">Notes <span>for</span> Hope</a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="performers.html">Performers</a>
+      <a href="past.html" class="active">Past Performances</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </header>
 
-  <main class="max-w-6xl mx-auto">
-    <div class="text-center mb-12">
-      <h2 class="text-5xl font-bold mb-4 text-gray-900">Past Performances</h2>
-      <p class="text-lg text-gray-600">Browse highlights from previous events and relive the magic</p>
+  <main>
+    <div class="page-hero">
+      <div class="page-hero-inner">
+        <div class="page-eyebrow">♪ &nbsp;Archive</div>
+        <h1 class="page-title">Past <em>Performances</em></h1>
+        <p class="page-sub">Browse highlights from previous events and relive the magic of music shared.</p>
+      </div>
     </div>
 
-    <!-- Controls -->
-    <section class="bg-white rounded-2xl shadow-sm p-6 mb-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div class="flex flex-wrap gap-3" id="year-filter"></div>
-        <div class="relative w-full md:w-80">
-          <input id="search" type="text" placeholder="Search performances..." 
-                 class="w-full border border-gray-300 focus:border-gray-500 rounded-xl px-4 py-2 pr-10 transition-colors outline-none bg-white">
-          <svg class="w-5 h-5 absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M10 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/></svg>
+    <div class="filters-section">
+      <div class="filters-wrap">
+        <div class="filters-row">
+          <div id="year-filter"></div>
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+            <input id="search" type="text" placeholder="Search performances…" />
+          </div>
+        </div>
+        <div class="filters-row">
+          <div id="type-filter" style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <button class="chip active" data-type="all">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6a1 1 0 011-1h16a1 1 0 011 1v11a2 2 0 01-2 2H5a2 2 0 01-2-2V6z"/></svg>
+              All Media
+            </button>
+            <button class="chip" data-type="image">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 5a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2H4zm3 3a2 2 0 110 4 2 2 0 010-4zm13 9H4l5-6 3 4 2-2 6 4z"/></svg>
+              Photos
+            </button>
+            <button class="chip" data-type="video">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15 10.5V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-3.5l6 3.5V7l-6 3.5z"/></svg>
+              Videos
+            </button>
+          </div>
         </div>
       </div>
-      <div class="flex flex-wrap gap-3 mt-4" id="type-filter">
-        <button data-type="all" class="chip active">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M3 6a1 1 0 011-1h16a1 1 0 011 1v11a2 2 0 01-2 2H5a2 2 0 01-2-2V6z"/></svg>
-          All Media
-        </button>
-        <button data-type="image" class="chip">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M4 5a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2H4zm3 3a2 2 0 110 4 2 2 0 010-4zm13 9H4l5-6 3 4 2-2 6 4z"/></svg>
-          Photos
-        </button>
-        <button data-type="video" class="chip">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M15 10.5V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-3.5l6 3.5V7l-6 3.5z"/></svg>
-          Videos
-        </button>
+    </div>
+
+    <div class="grid-section">
+      <div class="perf-grid" id="grid"></div>
+      <div class="load-more-wrap">
+        <button class="btn-load hidden" id="load-more">Load More</button>
       </div>
-    </section>
-
-    <!-- Gallery Grid -->
-    <section id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></section>
-
-    <div class="flex justify-center mt-8">
-      <button id="load-more" class="btn btn-primary hidden">Load More</button>
     </div>
   </main>
 
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="fixed inset-0 hidden items-center justify-center nh-backdrop p-6 z-50">
-    <!-- Fixed, always-on-top close button (TEXT “×”) -->
-    <button id="lb-close" aria-label="Close" class="btn btn-soft fixed top-6 right-6 w-10 h-10 p-0 z-[1000] flex items-center justify-center">
-      ×
-    </button>
-
-    <div class="bg-white rounded-2xl shadow-2xl max-w-5xl w-full p-4 relative">
-      <div id="lb-content" class="aspect-video w-full bg-gray-100 rounded-xl overflow-hidden"></div>
-      <div id="lb-caption" class="mt-3 text-center text-gray-700 font-medium"></div>
+  <div class="lightbox" id="lightbox">
+    <div class="lb-inner">
+      <button class="lb-close" id="lb-close" aria-label="Close">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="lb-media" id="lb-content"></div>
+      <div class="lb-caption" id="lb-caption"></div>
     </div>
   </div>
 
-  <footer class="max-w-6xl mx-auto mt-20 text-center text-sm text-gray-500">
+  <footer class="site-footer">
     &copy; <span id="year"></span> Notes for Hope. All rights reserved.
   </footer>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // performance data
     const PERFORMANCES = [
       {
         id: 'performance-1',
@@ -179,27 +547,6 @@
 
     ];
 
-    // ====== helpers for video sources (.mov fix) ======
-    function deriveAltSources(src) {
-      // If src ends with .mov, also try mp4 with same basename; if ends with .mp4, also try mov.
-      const lower = (src || '').toLowerCase();
-      const alt = [];
-      if (lower.endsWith('.mov')) {
-        const mp4 = src.slice(0, -4) + 'mp4';
-        alt.push({ src: mp4, type: 'video/mp4' });
-        alt.push({ src: src, type: 'video/quicktime' });
-      } else if (lower.endsWith('.mp4')) {
-        const mov = src.slice(0, -3) + 'mov';
-        alt.push({ src: src, type: 'video/mp4' });
-        alt.push({ src: mov, type: 'video/quicktime' });
-      } else {
-  
-        alt.push({ src: src });
-      }
-      return alt;
-    }
-
-    // ====== RENDERING LOGIC ======
     const grid = document.getElementById('grid');
     const yearFilter = document.getElementById('year-filter');
     const typeFilter = document.getElementById('type-filter');
@@ -209,230 +556,129 @@
     const YEARS = Array.from(new Set(PERFORMANCES.map(p => new Date(p.date).getFullYear()))).sort((a,b)=>b-a);
     let state = { year: 'all', type: 'all', query: '', page: 1, pageSize: 9 };
 
-    function buildYearChips(){
+    function buildYearChips() {
       yearFilter.innerHTML = '';
       const allBtn = document.createElement('button');
       allBtn.className = 'chip active';
       allBtn.dataset.year = 'all';
-      allBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 mr-2 inline"><path d="M12 3l9 7-9 7-9-7 9-7z"/></svg>All Years';
+      allBtn.textContent = 'All Years';
       yearFilter.appendChild(allBtn);
-      YEARS.forEach(y=>{
+      YEARS.forEach(y => {
         const b = document.createElement('button');
         b.className = 'chip';
         b.dataset.year = String(y);
         b.textContent = y;
         yearFilter.appendChild(b);
       });
+      yearFilter.style.display = 'flex';
+      yearFilter.style.gap = '0.75rem';
+      yearFilter.style.flexWrap = 'wrap';
     }
 
-    function cardFor(item){
+    function cardFor(item) {
       const m = item.media[0];
-      const year = new Date(item.date).getFullYear();
       const el = document.createElement('article');
-      el.className = 'media-card rounded-xl shadow-sm overflow-hidden fade-enter';
-
-      let mediaHTML = '';
-      if (m.type === 'image') {
-        mediaHTML = `<img src="${m.thumb || m.src}" alt="${m.alt || item.title}" class="media-thumb">`;
-      } else {
-        // Show a muted inline preview with both sources
-        const sources = deriveAltSources(m.src)
-          .map(s => `<source src="${s.src}" ${s.type ? `type="${s.type}"` : ''}>`)
-          .join('');
-        mediaHTML = `
-          <video class="media-thumb" ${m.poster ? `poster="${m.poster}"`:''} muted playsinline preload="metadata">
-            ${sources}
-          </video>
-          <div class="absolute top-3 right-3 bg-white/90 rounded-full p-2 shadow pointer-events-none">
-            <svg class="w-5 h-5 text-gray-800" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
-          </div>`;
-      }
-
+      el.className = 'media-card';
       el.innerHTML = `
-        <div class="relative">
-          ${mediaHTML}
-          <button class="btn btn-soft absolute bottom-3 right-3 shadow-lg">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M15 10.5V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-3.5l6 3.5V7l-6 3.5z"/></svg>
-            View ${item.media.length > 1 ? `(${item.media.length})` : ''}
-          </button>
+        <div class="media-thumb-wrap">
+          ${m.type === 'image'
+            ? `<img src="${m.src}" alt="${m.alt || item.title}" class="media-thumb">`
+            : `<video class="media-thumb" ${m.poster ? `poster="${m.poster}"` : ''} muted><source src="${m.src}" type="video/mp4"></video>
+               <div class="video-badge"><svg viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg></div>`}
+          <button class="view-btn">View${item.media.length > 1 ? ` (${item.media.length})` : ''}</button>
         </div>
-        <div class="p-5">
-          <h3 class="text-lg font-semibold mb-2 text-gray-900">${item.title}</h3>
-          <p class="text-sm text-gray-600 mb-3">
-            ${new Date(item.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })} • ${item.venue}
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            ${(item.tags||[]).map(t=>`<span class="tag-badge">${t}</span>`).join('')}
-          </div>
-        </div>
-      `;
-      const viewBtn = el.querySelector('button');
-      viewBtn.addEventListener('click', ()=> openLightbox(item));
-      el.dataset.year = String(year);
-      el.dataset.types = item.media.map(mm=>mm.type).join(',');
-      requestAnimationFrame(()=> el.classList.add('fade-enter-active'));
+        <div class="media-body">
+          <div class="media-title">${item.title}</div>
+          <div class="media-meta">${new Date(item.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })} &nbsp;·&nbsp; ${item.venue}</div>
+          <div class="tag-wrap">${(item.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        </div>`;
+      el.querySelector('.view-btn').addEventListener('click', () => openLightbox(item));
       return el;
     }
 
-    function pipeline(){
-      const filtered = PERFORMANCES.filter(p=>{
-        const yearOk = state.year==='all' || new Date(p.date).getFullYear()===Number(state.year);
-        const typeOk = state.type==='all' || p.media.some(m=>m.type===state.type);
+    function pipeline() {
+      const filtered = PERFORMANCES.filter(p => {
+        const yearOk = state.year === 'all' || new Date(p.date).getFullYear() === Number(state.year);
+        const typeOk = state.type === 'all' || p.media.some(m => m.type === state.type);
         const q = state.query.trim().toLowerCase();
-        const qOk = !q || [p.title,p.venue,(p.tags||[]).join(' ')].join(' ').toLowerCase().includes(q);
+        const qOk = !q || [p.title, p.venue, (p.tags||[]).join(' ')].join(' ').toLowerCase().includes(q);
         return yearOk && typeOk && qOk;
       });
       const end = state.page * state.pageSize;
-      const pageItems = filtered.slice(0, end);
       grid.innerHTML = '';
-      pageItems.forEach(item=> grid.appendChild(cardFor(item)));
+      filtered.slice(0, end).forEach(item => grid.appendChild(cardFor(item)));
       loadMoreBtn.classList.toggle('hidden', filtered.length <= end);
     }
 
     buildYearChips();
 
-    yearFilter.addEventListener('click', (e)=>{
-      const b = e.target.closest('button'); 
-      if(!b) return;
+    yearFilter.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
       yearFilter.querySelectorAll('button').forEach(btn => btn.classList.remove('active'));
       b.classList.add('active');
-      state.year = b.dataset.year;
-      state.page = 1; 
-      pipeline();
+      state.year = b.dataset.year; state.page = 1; pipeline();
     });
 
-    typeFilter.addEventListener('click', (e)=>{
-      const b = e.target.closest('button'); 
-      if(!b) return;
+    typeFilter.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
       typeFilter.querySelectorAll('button').forEach(btn => btn.classList.remove('active'));
       b.classList.add('active');
-      state.type = b.dataset.type;
-      state.page = 1; 
-      pipeline();
+      state.type = b.dataset.type; state.page = 1; pipeline();
     });
 
-    search.addEventListener('input', ()=>{ 
-      state.query = search.value; 
-      state.page = 1; 
-      pipeline(); 
-    });
+    search.addEventListener('input', () => { state.query = search.value; state.page = 1; pipeline(); });
+    loadMoreBtn.addEventListener('click', () => { state.page++; pipeline(); });
 
-    loadMoreBtn.addEventListener('click', ()=>{ 
-      state.page++; 
-      pipeline(); 
-    });
-
-    // ====== LIGHTBOX ======
     const lb = document.getElementById('lightbox');
     const lbContent = document.getElementById('lb-content');
     const lbCaption = document.getElementById('lb-caption');
 
-    function makeVideoWithFallback(src, poster) {
-      const container = document.createElement('div');
-      container.className = 'w-full h-full relative bg-black';
-
-      const v = document.createElement('video');
-      if (poster) v.poster = poster;
-      v.controls = true;
-      v.autoplay = true;
-      v.muted = true;           // allow autoplay
-      v.playsInline = true;
-      v.setAttribute('playsinline','');
-      v.preload = 'metadata';
-      v.className = 'w-full h-full';
-
-      // Append both MP4 and MOV if derivable
-      const sources = deriveAltSources(src);
-      sources.forEach(s => {
-        const el = document.createElement('source');
-        el.src = s.src;
-        if (s.type) el.type = s.type;
-        v.appendChild(el);
-      });
-
-      // Fallback UI
-      const fallback = document.createElement('div');
-      fallback.className = 'absolute inset-0 flex flex-col items-center justify-center gap-3 text-center p-6';
-      fallback.innerHTML = `
-        <div class="text-white text-base md:text-lg font-semibold">This video can't be played by your browser.</div>
-        <a href="${src}" target="_blank" class="btn btn-soft">Open video in a new tab</a>
-        <div class="text-gray-300 text-xs md:text-sm">Tip: MP4 (H.264 + AAC) gives the widest compatibility.</div>
-      `;
-      fallback.style.display = 'none';
-
-      v.addEventListener('error', () => { fallback.style.display = 'flex'; });
-
-      // If autoplay fails, unmute after user interaction is fine; keep controls visible
-      v.play?.().catch(() => { v.muted = false; });
-
-      container.appendChild(v);
-      container.appendChild(fallback);
-      return container;
-    }
-
-    function openLightbox(item){
+    function openLightbox(item) {
       closeLightbox(true);
       lbContent.innerHTML = '';
       let index = 0;
 
-      function renderSlide(i){
+      function renderSlide(i) {
         lbContent.innerHTML = '';
         const m = item.media[i];
-        if(m.type==='image'){
+        if (m.type === 'image') {
           const img = document.createElement('img');
-          img.src = m.src; 
-          img.alt = m.alt || item.title; 
-          img.className = 'w-full h-full object-contain';
+          img.src = m.src; img.alt = m.alt || item.title;
           lbContent.appendChild(img);
         } else {
-          lbContent.appendChild(makeVideoWithFallback(m.src, m.poster));
+          const v = document.createElement('video');
+          if (m.poster) v.poster = m.poster;
+          v.controls = true; v.autoplay = true;
+          const s = document.createElement('source'); s.src = m.src; s.type = 'video/mp4';
+          v.appendChild(s); lbContent.appendChild(v);
         }
-        lbCaption.textContent = [item.title, m.caption || ''].filter(Boolean).join(' — ');
+        lbCaption.textContent = [item.title, item.media[i].caption || ''].filter(Boolean).join(' — ');
       }
 
-      if(item.media.length > 1){
-        const prev = document.createElement('button');
-        prev.className = 'btn btn-soft lb-arrow left-4';
-        prev.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"/></svg>';
-        prev.addEventListener('click', ()=>{ index = (index-1+item.media.length)%item.media.length; renderSlide(index); });
-        lbContent.appendChild(prev);
+      renderSlide(0);
+      lb.classList.add('open');
 
-        const next = document.createElement('button');
-        next.className = 'btn btn-soft lb-arrow right-4';
-        next.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>';
-        next.addEventListener('click', ()=>{ index = (index+1)%item.media.length; renderSlide(index); });
-        lbContent.appendChild(next);
-      }
-
-      renderSlide(index);
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
-
-      function onKey(e){
-        if(e.key==='Escape') closeLightbox();
-        if(e.key==='ArrowLeft' && item.media.length>1){ index = (index-1+item.media.length)%item.media.length; renderSlide(index); }
-        if(e.key==='ArrowRight' && item.media.length>1){ index = (index+1)%item.media.length; renderSlide(index); }
+      function onKey(e) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft' && item.media.length > 1) { index = (index - 1 + item.media.length) % item.media.length; renderSlide(index); }
+        if (e.key === 'ArrowRight' && item.media.length > 1) { index = (index + 1) % item.media.length; renderSlide(index); }
       }
       document.addEventListener('keydown', onKey);
       lb._onKey = onKey;
     }
 
-    function closeLightbox(skipHide){
-      lbContent.querySelectorAll('video').forEach(v=>{ try { v.pause(); } catch(_){} });
-      if(!skipHide){ lb.classList.add('hidden'); lb.classList.remove('flex'); }
-      if(lb._onKey){ document.removeEventListener('keydown', lb._onKey); lb._onKey = null; }
+    function closeLightbox(skipHide) {
+      lbContent.querySelectorAll('video').forEach(v => { try { v.pause(); } catch(_) {} });
+      if (!skipHide) lb.classList.remove('open');
+      if (lb._onKey) { document.removeEventListener('keydown', lb._onKey); lb._onKey = null; }
     }
 
-    // Click backdrop to close (but not inner content)
-    lb.addEventListener('click', (e)=>{ if(e.target===lb) closeLightbox(); });
-    document.getElementById('lb-close').addEventListener('click', ()=> closeLightbox());
+    lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+    document.getElementById('lb-close').addEventListener('click', () => closeLightbox());
 
-    // Boot
-    function pipelineAndInit(){ buildYearChips(); pipeline(); }
-    pipelineAndInit();
+    pipeline();
   </script>
 </body>
 </html>
-
-
-
